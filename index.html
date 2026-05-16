@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>🛡️ SheDefend</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Leaflet -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- HEADER -->
+    <div class="header">
+        <h1>🛡️ SheDefend</h1>
+        <p>Your Safety. Our Priority.</p>
+    </div>
+
+    <!-- NAV BUTTON -->
+    <div class="top-btn">
+        <button onclick="showPoliceLogin()">👮 Police Panel</button>
+    </div>
+
+    <!-- ================= REGISTER ================= -->
+    <div class="card" id="registration-section">
+        <h2>👤 Register</h2>
+
+        <input type="text" id="name" placeholder="Full Name">
+        <input type="text" id="phone" placeholder="Phone Number">
+
+        <select id="state" onchange="updateRegions()">
+            <option value="">Select State</option>
+        </select>
+
+        <select id="region">
+            <option value="">Select Region</option>
+        </select>
+
+        <button class="primary-btn" onclick="registerUser()">Continue</button>
+    </div>
+
+    <!-- ================= DASHBOARD ================= -->
+    <div class="card" id="dashboard-section" style="display:none;">
+
+        <h2>📊 Dashboard</h2>
+        <p id="welcome-user"></p>
+
+        <!-- PANIC BUTTON -->
+        <button id="panic-btn">🚨 PANIC</button>
+
+        <!-- STATUS -->
+        <div id="status"></div>
+
+        <!-- AUDIO -->
+        <div class="sub-card">
+            <h4>🎤 Voice Recorder</h4>
+            <button onclick="startRecording()">Start</button>
+            <button onclick="stopRecording()">Stop</button>
+            <p id="record-status"></p>
+        </div>
+
+        <!-- MAP -->
+        <div id="map"></div>
+    </div>
+
+    <!-- ================= POLICE LOGIN ================= -->
+    <div class="card" id="police-login-section" style="display:none;">
+        <h2>👮 Police Login</h2>
+
+        <input type="text" id="police-username" placeholder="Username">
+        <input type="password" id="police-password" placeholder="Password">
+
+        <button class="primary-btn" onclick="policeLogin()">Login</button>
+        <p id="police-login-status"></p>
+    </div>
+
+    <!-- ================= POLICE DASHBOARD ================= -->
+    <div class="card" id="police-dashboard" style="display:none;">
+        <h2>🚓 Emergency Alerts</h2>
+
+        <button onclick="loadAlerts()">🔄 Refresh</button>
+
+        <div id="alerts-container"></div>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
